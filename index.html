@@ -6,8 +6,39 @@
 </head>
 <body>
         <center><h1>แนะนำตัว</h1></center>
-        <h1 id="fullname">ชื่อจริง :</h1>
-        <h1 id="nickname">ชื่อเล่น :</h1>
-        <script src="index.js"></script>
+        <h2 id="fullname">ชื่อจริง :</h2>
+        <h2 id="nickname">ชื่อเล่น :</h2>
+        <p id="author"></p>
+        <p id="quote"></p>
+        <script>
+        fetch('https://dummyjson.com/quotes/random')
+        .then(res => {
+            const response = res.json()
+            return response
+        })
+        .then(data => {
+            console.log("Data:", data)
+            const text = document.getElementById("author")
+            console.log(text)
+            text.innerText = data.author
+
+            const result = document.getElementById("quote")
+            result.innerText = data.quote
+        })
+                fetch('http://localhost:3000/api/profile')
+        .then(res => {
+            const response = res.json()
+            return response
+        })
+        .then(data => {
+            console.log("Data:", data)
+            const text = document.getElementById("fullname")
+            console.log(text)
+            text.innerText = "ชื่อจริง : " + data.fullname
+
+            const result = document.getElementById("nickname")
+            result.innerText = "ชื่อเล่น : " + data.nickname
+        })
+    </script>
 </body>
 </html>
